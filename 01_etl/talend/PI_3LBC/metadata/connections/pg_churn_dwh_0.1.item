@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.relational="http:///orgomg/cwm/resource/relational.ecore">
+  <TalendMetadata:DatabaseConnection xmi:id="_PdJqoONoEfG0raPHQtTltg" name="pg_churn_dwh" id="_zAW54ONnEfG0raPHQtTltg" label="pg_churn_dwh" dataPackage="_kL0DUONuEfG0raPHQtTltg" DatabaseType="PostgreSQL" DriverClass="org.postgresql.Driver" URL="jdbc:postgresql://localhost:5432/churn_dwh?" dbVersionString="V9_X" Port="5432" Username="postgres" Password="" ServerName="localhost" DatasourceName="" FileFieldName="" SID="churn_dwh" SqlSynthax="" StringQuote="" NullChar="" DbmsId="postgres_id" ProductId="POSTGRESQL" AdditionalParams="" StandardSQL="true" SQLMode="false" UiSchema="stg">
+    <taggedValue xmi:id="_PdLf0ONoEfG0raPHQtTltg" tag="Is Conn Need Reload" value="false"/>
+    <taggedValue xmi:id="_PdwuoONoEfG0raPHQtTltg" tag="package filter" value=""/>
+    <taggedValue xmi:id="_Pd21QONoEfG0raPHQtTltg" tag="Status" value=""/>
+    <taggedValue xmi:id="_Pd21QeNoEfG0raPHQtTltg" tag="Version" value="0.1"/>
+    <taggedValue xmi:id="_Pd21QuNoEfG0raPHQtTltg" tag="Purpose" value=""/>
+    <taggedValue xmi:id="_Pd21Q-NoEfG0raPHQtTltg" tag="Description" value=""/>
+    <taggedValue xmi:id="_Pd21RONoEfG0raPHQtTltg" tag="Author" value=""/>
+    <taggedValue xmi:id="_Pd21ReNoEfG0raPHQtTltg" tag="otherParameter"/>
+    <taggedValue xmi:id="_PfWqEONoEfG0raPHQtTltg" tag="DB ProductName" value="PostgreSQL"/>
+    <taggedValue xmi:id="_PfWqEeNoEfG0raPHQtTltg" tag="DB ProductVersion" value="18.3"/>
+    <taggedValue xmi:id="_PfWqEuNoEfG0raPHQtTltg" tag="DB IdentifierQuoteString" value="&quot;"/>
+    <parameters xmi:id="_PdLf0eNoEfG0raPHQtTltg" key="CONN_PARA_KEY_USERNAME" value="postgres"/>
+    <parameters xmi:id="_Rn8uQONoEfG0raPHQtTltg" key="CONN_PARA_KEY_MAPRDB_TABLE_NS_MAPPING" value=""/>
+  </TalendMetadata:DatabaseConnection>
+  <orgomg.cwm.resource.relational:Catalog xmi:id="_kL0DUONuEfG0raPHQtTltg" name="churn_dwh" dataManager="_PdJqoONoEfG0raPHQtTltg">
+    <ownedElement xsi:type="orgomg.cwm.resource.relational:Schema" xmi:id="_kL0DUeNuEfG0raPHQtTltg" name="stg"/>
+  </orgomg.cwm.resource.relational:Catalog>
+</xmi:XMI>

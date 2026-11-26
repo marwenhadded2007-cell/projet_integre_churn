@@ -1,0 +1,34 @@
+digraph UC {
+  rankdir=LR; splines=true; nodesep=0.45; ranksep=1.6; fontname="DejaVu Sans";
+  node [fontname="DejaVu Sans", fontsize=13];
+  edge [fontname="DejaVu Sans", fontsize=11];
+
+  decideur [shape=none, label="Décideur métier", image="actor.png", imagescale=true, width=1.9, height=1.6, labelloc=b, imagepos=tc, fixedsize=true];
+  analyste [shape=none, label="Analyste", image="actor.png", imagescale=true, width=1.9, height=1.6, labelloc=b, imagepos=tc, fixedsize=true];
+  admin    [shape=none, label="Administrateur", image="actor.png", imagescale=true, width=1.9, height=1.6, labelloc=b, imagepos=tc, fixedsize=true];
+
+  subgraph cluster_sys {
+    label="Application Churn (interface web)"; labeljust=l; style=rounded; color="#5b5bb0"; fontsize=15;
+    node [shape=ellipse, style=filled, fillcolor="#ececff", color="#5b5bb0"];
+    uc1 [label="Consulter les indicateurs\nde synthèse"];
+    uc2 [label="Consulter la prévision\ndu KPI (clôtures hebdomadaires)"];
+    uc3 [label="Simuler le churn\nd'un profil fictif"];
+    uc4 [label="Explorer le churn\npar segment"];
+    uc5 [label="Consulter la liste des\nclients à risque"];
+    uc6 [label="S'authentifier"];
+    uc7 [label="Mettre à jour les agrégats\net le modèle"];
+  }
+
+  decideur -> uc1 [arrowhead=none];
+  decideur -> uc2 [arrowhead=none];
+  decideur -> uc3 [arrowhead=none];
+  decideur -> uc5 [arrowhead=none];
+  analyste -> uc1 [arrowhead=none];
+  analyste -> uc3 [arrowhead=none];
+  analyste -> uc4 [arrowhead=none];
+  analyste -> uc2 [arrowhead=none];
+  admin -> uc7 [arrowhead=none];
+
+  uc5 -> uc6 [style=dashed, label="«include»"];
+  uc7 -> uc6 [style=dashed, label="«include»"];
+}

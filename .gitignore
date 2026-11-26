@@ -1,0 +1,23 @@
+# Données du projet : usage réservé, ne jamais versionner
+data/
+*.csv
+*.xlsx
+!01_etl/synthese_variables.xlsx
+*.pbix
+*.zip
+*.pkl
+*.joblib
+venv/
+__pycache__/
+.env
+.ipynb_checkpoints/
+data_local/
+models/
+
+05_web_app/agregats/
+
+*.xlsx
+05_web_app/commande_run_app*.txt
+04_machine_learning/notebooks/figures/figures/
+
+04_machine_learning/notebooks/figures/*.ipynb

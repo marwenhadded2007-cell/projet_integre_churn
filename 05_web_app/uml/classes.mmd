@@ -1,0 +1,66 @@
+classDiagram
+    class Utilisateur {
+        +String identifiant
+        +String role
+        +seConnecter(motDePasse) bool
+    }
+    class InterfaceWeb {
+        +afficherIndicateurs()
+        +afficherPrevision()
+        +simulerProfil()
+    }
+    class ProfilClient {
+        +int ageApprox
+        +float ancienneteAns
+        +String natureClient
+        +String scoreKyc
+        +float salaire
+        +String ligneProduit
+        +valider() bool
+    }
+    class Prediction {
+        +float probabilite
+        +String niveauRisque
+        +datetime horodatage
+    }
+    class ModeleChurn {
+        +String version
+        +float seuil
+        +charger(chemin)
+        +predireProba(profil) float
+    }
+    class ServicePrediction {
+        +predire(profil) Prediction
+    }
+    class Indicateur {
+        +String nom
+        +float valeur
+        +String periode
+    }
+    class PointSerie {
+        +date semaine
+        +float clotures
+    }
+    class PrevisionKPI {
+        +date semaine
+        +float valeurPrevue
+    }
+    class ModeleSerieTemporelle {
+        +String type
+        +int fenetre
+        +prevoir(horizon) List~PrevisionKPI~
+    }
+    class ServiceIndicateurs {
+        +obtenirIndicateurs() List~Indicateur~
+        +obtenirSerieHebdo() List~PointSerie~
+    }
+    Utilisateur --> InterfaceWeb : utilise
+    InterfaceWeb --> ServicePrediction : demande une prédiction
+    InterfaceWeb --> ServiceIndicateurs : demande les indicateurs
+    ServicePrediction --> ModeleChurn : utilise
+    ServicePrediction ..> ProfilClient : reçoit
+    ServicePrediction ..> Prediction : crée
+    ServiceIndicateurs "1" o-- "*" Indicateur
+    ServiceIndicateurs "1" o-- "*" PointSerie
+    ServiceIndicateurs --> ModeleSerieTemporelle : utilise
+    ModeleSerieTemporelle ..> PrevisionKPI : produit

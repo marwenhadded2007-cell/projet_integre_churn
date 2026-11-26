@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor U as Utilisateur
+    participant UI as Interface web
+    participant S as ServicePrediction
+    participant M as ModeleChurn
+    U->>UI: saisir un profil fictif
+    UI->>UI: valider les champs
+    alt profil invalide
+        UI-->>U: afficher le message d'erreur
+    else profil valide
+        UI->>S: predire(profil)
+        S->>S: preparer les variables (pipeline)
+        S->>M: predireProba(variables)
+        M-->>S: probabilité de churn
+        S-->>UI: Prediction(probabilité, niveau de risque)
+        UI-->>U: afficher la probabilité et le niveau de risque
+    end
+    Note over U,M: Profil fictif uniquement : aucune donnée client réelle

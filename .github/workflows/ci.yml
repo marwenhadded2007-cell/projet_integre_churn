@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Installer les dépendances
+        run: pip install streamlit pandas numpy joblib scikit-learn sqlalchemy psycopg2-binary pytest
+      - name: Garde-fou confidentialité (aucune donnée versionnée)
+        run: |
+          if git ls-files | grep -Ei '\.(csv|pbix|pkl|joblib)$'; then echo "Fichier interdit dans le dépôt"; exit 1; fi
+      - name: Tests de l'application
+        run: pytest 05_web_app/tests -q
+      - name: Construire l'image Docker
+        run: docker build -t churn-app 05_web_app

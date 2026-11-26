@@ -1,0 +1,5 @@
+agregats/
+tests/
+*.pkl
+*.csv
+__pycache__/
